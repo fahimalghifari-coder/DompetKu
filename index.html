@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>DompetKu — Keuangan Pribadi</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#edf3fb;--muted:#9aabc1;--line:#2a3a52;--green:#39c995;--amber:#f2b84b;--blue:#67a8ff;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172943 0,#0b1220 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-weight:850;font-size:22px;letter-spacing:-.6px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--green);font-size:12px}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.1;margin:8px 0}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}.hero{margin:22px 0 18px}.hero p{color:var(--muted);margin:8px 0 0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.card{background:linear-gradient(145deg,var(--panel),#111b2b);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0;box-shadow:0 10px 28px #0002}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.7px}.big{font-size:27px;font-weight:800;letter-spacing:-.7px;margin:4px 0}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.bar{height:10px;background:#26364c;border-radius:20px;overflow:hidden;margin:10px 0}.bar>i{display:block;height:100%;border-radius:20px;width:0;background:var(--green)}.alloc{display:flex;height:14px;border-radius:20px;overflow:hidden;margin:13px 0}.alloc i:nth-child(1){background:var(--green);width:50%}.alloc i:nth-child(2){background:var(--amber);width:30%}.alloc i:nth-child(3){background:var(--blue);width:20%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.green{color:var(--green)}.amber{color:var(--amber)}.blue{color:var(--blue)}.red{color:var(--red)}
+input,select,button{font:inherit}input,select{width:100%;background:#0d1726;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;outline:none}input:focus,select:focus{border-color:var(--blue)}label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}.field{margin:10px 0}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;cursor:pointer;background:var(--green);color:#082017}.btn.secondary{background:#26364c;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#492832;color:#ffd9dc}.btn:active{transform:scale(.98)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .full{grid-column:1/-1}.target{padding:12px 0;border-bottom:1px solid var(--line)}.target:last-child{border:0}.tiny{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:10px;cursor:pointer}.tabs button.active{background:#203b48;color:var(--green);border-color:#326b5a}.section{margin-top:14px}.tx{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.empty{color:var(--muted);text-align:center;padding:18px}.rule{display:flex;gap:10px;margin:10px 0;color:#dce6f4}.rule b{color:var(--green)}.notice{background:#263344;border:1px solid #40536d;border-radius:12px;padding:12px;color:#d9e5f5;font-size:13px}.foot{text-align:center;color:var(--muted);font-size:12px;margin:24px 0 0}
+@media(max-width:700px){.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.wrap{padding:16px 12px 36px}.big{font-size:24px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div><div class="brand">dompet<span>ku.</span></div><div class="sub">Personal finance dashboard</div></div><div class="pill">● SISTEM AKTIF</div></header>
+  <section class="hero"><div class="label">Rencana keuangan bulanan</div><h1>Uangmu, kendalimu.</h1><p>Kelola uang saku Rp250.000 dengan metode 50/30/20. Catat transaksi, pantau target, dan evaluasi kebiasaanmu.</p></section>
+  <div class="grid">
+    <article class="card span-4"><div class="label">Uang saku bulan ini</div><div class="big" id="total">Rp250.000</div><div class="tiny">Anggaran awal bulanan</div></article>
+    <article class="card span-4"><div class="label">Total sudah dibelanjakan</div><div class="big" id="spent">Rp0</div><div class="tiny" id="spentNote">Dari anggaran pengeluaran</div></article>
+    <article class="card span-4"><div class="label">Tabungan tercatat</div><div class="big blue" id="saving">Rp50.000</div><div class="tiny">Target bulan ini Rp50.000</div></article>
+    <article class="card span-7"><h2>Ringkasan anggaran 50/30/20</h2><div class="alloc"><i></i><i></i><i></i></div><div class="legend"><span><i class="dot" style="background:var(--green)"></i>Kebutuhan 50%</span><span><i class="dot" style="background:var(--amber)"></i>Keinginan 30%</span><span><i class="dot" style="background:var(--blue)"></i>Tabungan 20%</span></div>
+      <div class="section" id="budgetBars"></div>
+    </article>
+    <article class="card span-5"><h2>Target tabungan</h2><div class="big blue" id="yearTarget">Rp600.000</div><div class="tiny">Proyeksi 12 bulan jika konsisten</div><div class="target"><div class="row"><b>1 bulan</b><b>Rp50.000</b></div></div><div class="target"><div class="row"><b>3 bulan</b><b>Rp150.000</b></div></div><div class="target"><div class="row"><b>6 bulan</b><b>Rp300.000</b></div></div><div class="target"><div class="row"><b>12 bulan</b><b>Rp600.000</b></div></div></article>
+    <article class="card span-6"><h2>Pembagian waktu</h2><div class="row"><span class="muted">Anggaran per 7 hari</span><b>Rp62.500</b></div><div class="row"><span class="muted">Hari ke-29 dan 30</span><b>Rp12.500</b></div><div class="row"><span class="muted">Kebutuhan per hari</span><b>± Rp4.167</b></div><div class="row"><span class="muted">Keinginan per hari</span><b>Rp2.500</b></div><div class="notice" style="margin-top:12px">Batas belanja harian sekitar Rp6.667. Ini batas rata-rata, bukan kewajiban untuk menghabiskan uang.</div></article>
+    <article class="card span-6"><h2>Aturan keuangan</h2><div class="rule"><b>01</b><span>Sisihkan tabungan Rp50.000 saat menerima uang.</span></div><div class="rule"><b>02</b><span>Dahulukan makan dan kebutuhan sekolah.</span></div><div class="rule"><b>03</b><span>Catat setiap pengeluaran, sekecil apa pun.</span></div><div class="rule"><b>04</b><span>Jangan mengambil tabungan untuk jajan.</span></div><div class="rule"><b>05</b><span>Evaluasi anggaran pada akhir bulan.</span></div></article>
+    <article class="card span-7"><h2>Catat transaksi</h2><form id="txForm"><div class="formgrid"><div class="field"><label for="desc">Nama transaksi</label><input id="desc" required maxlength="55" placeholder="Contoh: makan siang"></div><div class="field"><label for="amount">Jumlah (Rp)</label><input id="amount" required type="number" min="1" step="1" placeholder="10000"></div><div class="field"><label for="category">Kategori</label><select id="category"><option value="needs">Kebutuhan</option><option value="wants">Keinginan</option><option value="saving">Setoran tabungan</option></select></div><div class="field"><label for="date">Tanggal</label><input id="date" type="date"></div><div class="full"><button class="btn" type="submit">＋ Simpan transaksi</button></div></div></form><p class="tiny">Setoran tabungan dicatat terpisah dari pengeluaran.</p></article>
+    <article class="card span-5"><h2>Progres misi bulan ini</h2><div class="big green" id="missionCount">0/4</div><div class="bar"><i id="missionBar"></i></div><div id="missionList"></div></article>
+    <article class="card span-12"><div class="row"><h2>Riwayat transaksi</h2><button class="btn secondary" id="exportBtn" type="button">Unduh CSV</button></div><div id="transactions"><div class="empty">Belum ada transaksi. Yuk catat pengeluaran pertamamu!</div></div></article>
+    <article class="card span-12"><h2>Pengaturan anggaran</h2><div class="formgrid"><div class="field"><label for="monthly">Uang saku bulanan (Rp)</label><input id="monthly" type="number" min="1" value="250000"></div><div class="field"><label for="days">Periode (hari)</label><input id="days" type="number" min="1" max="31" value="30"></div><div class="full"><button class="btn secondary" id="saveSettings" type="button">Simpan pengaturan</button></div></div><p class="tiny">Pembagian 50/30/20 dihitung ulang dari nominal uang saku. Data tersimpan di browser perangkat ini.</p></article>
+  </div>
+  <p class="foot">DompetKu · Dibuat untuk membangun kebiasaan finansial yang sehat.</p>
+</div>
+<script>
+(()=>{
+const KEY='dompetku_v1';
+const defaults={monthly:250000,days:30,transactions:[],checks:[false,false,false,false]};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||defaults}catch(e){data=defaults}
+data={...defaults,...data};const $=id=>document.getElementById(id);
+const rupiah=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const money=n=>Math.max(0,Number(n)||0);
+const budgets=()=>({needs:data.monthly*.5,wants:data.monthly*.3,saving:data.monthly*.2});
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function totals(){let t={needs:0,wants:0,saving:0};data.transactions.forEach(x=>t[x.category]=(t[x.category]||0)+x.amount);return t}
+function render(){
+ const b=budgets(),t=totals(),spent=t.needs+t.wants;
+ $('total').textContent=rupiah(data.monthly);$('spent').textContent=rupiah(spent);$('saving').textContent=rupiah(t.saving);$('yearTarget').textContent=rupiah(b.saving*12);
+ $('spentNote').textContent='Dari anggaran pengeluaran '+rupiah(b.needs+b.wants);
+ $('budgetBars').innerHTML=[['Kebutuhan','needs',b.needs,'var(--green)'],['Keinginan','wants',b.wants,'var(--amber)'],['Tabungan','saving',b.saving,'var(--blue)']].map(([name,key,max,color])=>{let used=t[key]||0;return `<div style="margin-top:14px"><div class="row"><b>${name}</b><span class="tiny">${rupiah(used)} / ${rupiah(max)}</span></div><div class="bar"><i style="width:${Math.min(100,max?used/max*100:0)}%;background:${color}"></i></div><div class="tiny">${used>max?'Melewati anggaran': 'Sisa '+rupiah(max-used)}</div></div>`}).join('');
+ $('monthly').value=data.monthly;$('days').value=data.days;
+ $('missionCount').textContent=data.checks.filter(Boolean).length+'/4';$('missionBar').style.width=(data.checks.filter(Boolean).length/4*100)+'%';
+ const missions=['Menyisihkan tabungan di awal bulan','Mencatat pengeluaran setiap hari','Mematuhi anggaran mingguan','Mengevaluasi uang di akhir bulan'];
+ $('missionList').innerHTML=missions.map((m,i)=>`<label style="display:flex;gap:9px;align-items:center;margin:11px 0;color:var(--text)"><input type="checkbox" data-check="${i}" ${data.checks[i]?'checked':''} style="width:17px;height:17px;accent-color:var(--green)"> ${m}</label>`).join('');
+ $('transactions').innerHTML=data.transactions.length?data.transactions.slice().reverse().map(x=>`<div class="tx"><div><b>${esc(x.desc)}</b><div class="tiny">${esc(x.date)} · ${x.category==='needs'?'Kebutuhan':x.category==='wants'?'Keinginan':'Tabungan'}</div></div><b class="${x.category==='saving'?'blue':''}">${x.category==='saving'?'+':'−'}${rupiah(x.amount)}</b></div>`).join(''):'<div class="empty">Belum ada transaksi. Yuk catat pengeluaran pertamamu!</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('date').value=new Date().toISOString().slice(0,10);
+$('txForm').addEventListener('submit',e=>{e.preventDefault();let amount=money($('amount').value);if(!amount)return;data.transactions.push({id:Date.now(),desc:$('desc').value.trim(),amount,category:$('category').value,date:$('date').value||new Date().toISOString().slice(0,10)});$('desc').value='';$('amount').value='';persist()});
+$('missionList').addEventListener('change',e=>{if(e.target.dataset.check!==undefined){data.checks[Number(e.target.dataset.check)]=e.target.checked;persist()}});
+$('saveSettings').addEventListener('click',()=>{let m=money($('monthly').value),d=Math.min(31,Math.max(1,Math.floor(money($('days').value))));if(!m){alert('Masukkan uang saku yang valid.');return}data.monthly=m;data.days=d;persist();alert('Pengaturan berhasil disimpan.')});
+$('exportBtn').addEventListener('click',()=>{let rows=[['Tanggal','Transaksi','Kategori','Jumlah'],...data.transactions.map(x=>[x.date,x.desc,x.category,x.amount])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='riwayat-dompetku.csv';a.click();URL.revokeObjectURL(a.href)});
+render();
+})();
+</script>
+</body></html>
